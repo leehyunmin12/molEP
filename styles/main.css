@@ -343,3 +343,28 @@ body {
 .study-time {
     margin-right: 20px;
 }
+/*  */
+/* 저장 버튼 + 다시 추천받기를 가로로 나란히 */
+.top-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* 버튼 기본 모양을 지우고 '다시 추천받기' 링크처럼 보이게 */
+.save-playlist {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    color: var(--text-blur);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* 저장 중·저장 완료일 때 (눌리지 않는 상태) */
+.save-playlist:disabled {
+    cursor: default;
+    text-decoration: none;
+}
