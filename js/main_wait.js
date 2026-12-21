@@ -23,6 +23,7 @@ for (let i = 0; i < info.length; i++) {
     playlist.push(object);
 }
 console.log(playlist);
+window.localStorage.setItem('PLAYLIST_FULL', JSON.stringify(playlist));
 window.localStorage.setItem('PLAYLIST', JSON.stringify(playlist));
 // -----------------------------영상 길이부분----------------------------------------
 
@@ -35,25 +36,24 @@ async function songDuration(vI) {
     const vRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?${vParam}`);
     const vData = await vRes.json();
 
-    // 영상 정보가 없으면 "-"
-    if (vData.items.length === 0) return "-";
+    // 영상 정보가 없으면 null
+    if (vData.items.length === 0) return null;
 
-    // 응답 예: "PT3M25S" -> "3:25"
-    let t = vData.items[0].contentDetails.duration;
-    t = t.replace("PT", "");   // "3M25S"
-    t = t.replace("S", "");    // "3M25"
+    // 응답 예: "PT1H2M5S", "PT3M25S", "PT45S" → 초 단위 정수
+    const t = vData.items[0].contentDetails.duration;
+    const h = Number(t.match(/(\d+)H/)?.[1] || 0);
+    const m = Number(t.match(/(\d+)M/)?.[1] || 0);
+    const s = Number(t.match(/(\d+)S/)?.[1] || 0);
 
-    let parts = t.split("M");  // ["3", "25"]
-    let min = parts[0];
-    let sec = parts[1];
-
-    // 딱 떨어지는 분이면 초가 없음 (PT3M -> "3:00")
-    if (sec === undefined || sec === "") sec = "00";
-    // 초가 한 자리면 앞에 0 붙이기 (5 -> 05)
-    if (sec.length === 1) sec = "0" + sec;
-
-    return min + ":" + sec;
+    return h * 3600 + m * 60 + s;  // "PT3M25S" → 205
 }
+
+// 205 → "3:25" (화면에 보여줄 때만 사용)
+function formatTime(sec) {
+    if (sec == null) return "-";
+    return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+}
+    
 // ----------------------------- 화면에 뿌리기 -------------------
 
 function renderWaitMusic(num, song, singer, time) {
@@ -114,7 +114,7 @@ function renderWaitItem() {
     document.getElementById('singer').textContent = present.singer;
     let cnt = 1;
     for (let x of pl) {
-        renderWaitMusic(cnt, x.title, x.singer, x.songLength);
+        renderWaitMusic(cnt, x.title, x.singer, formatTime(x.songLength));
         cnt++;
     }
 }
