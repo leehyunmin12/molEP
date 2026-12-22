@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘의 공부 기록</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/result.css" />
+</head>
+
+<body>
+  <div class="screen">
+    <!-- 상단: main.html과 같은 모양 -->
+    <div class="top-bar">
+      <a href="index.html" class="go-first">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        처음으로
+      </a>
+      <div class="study-time">몰ep</div>
+    </div>
+
+    <!-- 결과 카드 -->
+    <div class="card result-card">
+      <div class="result-title">오늘의 공부 기록</div>
+      <div class="result-date" id="result-date"></div>
+
+      <!-- 가장 크게 보여줄 공부 시간 -->
+      <div class="result-main">
+        <div class="result-label">공부 시간</div>
+        <div class="result-study" id="study-time">-</div>
+      </div>
+
+      <!-- 쉬는 시간 / 뽀모도로 나란히 -->
+      <div class="result-row">
+        <div class="result-item">
+          <div class="result-label">쉬는 시간</div>
+          <div class="result-value" id="rest-time">-</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">뽀모도로</div>
+          <div class="result-value" id="session-count">-</div>
+        </div>
+      </div>
+
+      <!-- 시작 ~ 종료 -->
+      <div class="result-item">
+        <div class="result-label">공부한 시간대</div>
+        <div class="result-value" id="time-range">-</div>
+      </div>
+
+      <!-- 응원 한마디 -->
+      <div class="result-message" id="result-message"></div>
+    </div>
+
+    <!-- 다시 공부하러 가기 -->
+    <a href="main.html" class="button result-continue">계속 공부하기</a>
+  </div>
+
+  <script type="module" src="./js/result.js"></script>
+</body>
+
+</html>
