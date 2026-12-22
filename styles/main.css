@@ -198,6 +198,15 @@ body {
     align-items: center;
 }
 
+#end-button {
+    align-self: stretch;          /* 카드 폭에 맞게 가로로 꽉 채우기 */
+    margin-top: 10px;             /* 위 버튼 줄과 간격 */
+    background-color: var(--div-bg);
+    color: var(--text-blur);
+    font-size: 13px;
+    cursor: pointer;
+}
+
 /* --------------------------------- now-play-card 부분 --------------------------------- */
 
 .again-recommend {

@@ -1,3 +1,5 @@
+import { addStudySecond, addRestSecond, addSession } from "./studyToday.js";
+
 let time = 3000;
 let studyTotal = time;
 let Timer;
@@ -17,6 +19,7 @@ document.getElementById("start-button").addEventListener("click", function () {
             .padStart(2, "0")}:${(time % 60).toString().padStart(2, "0")}`;
           window.ringProgress = (studyTotal - time) / studyTotal;
           window.ringColor = "#ff6b6b";
+          addStudySecond(); 
           time--;
         } else {
           if (restTime < 0) {
@@ -24,7 +27,10 @@ document.getElementById("start-button").addEventListener("click", function () {
             document.getElementById("start-button").innerText = "시작";
             return;
           }
-          if (restTime === 600) alert("쉬는시간입니다!");
+          if (restTime === 600) {
+            addSession();               // ← 추가: 50분 완료 +1
+            alert("쉬는시간입니다!");
+          }
           document.querySelector(".clock-studying").innerText =
             "쉬는 시간 · 10분 중";
 
@@ -32,6 +38,7 @@ document.getElementById("start-button").addEventListener("click", function () {
             `${Math.floor(restTime / 60)}:${(restTime % 60).toString().padStart(2, "0")}`;
           window.ringProgress = (600 - restTime) / 600;
           window.ringColor = "#4dabf7";
+          addRestSecond(); 
           restTime--;
         }
       }, 1000);
