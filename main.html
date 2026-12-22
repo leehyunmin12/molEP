@@ -149,7 +149,10 @@
     <div class="card" id="now-play-card">
       <div class="top-bar">
         <div class="now-playing">지금 재생 중</div>
-        <a href="" class="again-recommend"> 다시 추천받기 </a>
+        <div class="top-actions">
+          <button id="save-playlist" class="save-playlist">플레이리스트 저장</button>
+          <a href="" class="again-recommend"> 다시 추천받기 </a>
+        </div>
       </div>
 
       <div class="album">
@@ -184,6 +187,7 @@
 <script type="module" src="./js/main_youtube.js"></script>
 <script type="module" src="./js/main_pomodoro.js"></script>
 <script type="module" src="./js/getSong.js"></script>
+<script type="module" src="./js/main_save.js"></script>
 
 <script type="module">
   let p = window.localStorage.getItem('present');
